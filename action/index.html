@@ -1,51 +1,84 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>로그인</title>
+<title>COSS 2027 영업 자료</title>
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
-background:#f4f6fb;font-family:'Pretendard','Malgun Gothic',sans-serif;color:#222}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:'Pretendard','Malgun Gothic',sans-serif;color:#222;background:#f4f6fb}
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center}
 .box{width:min(360px,90vw);background:#fff;border-radius:16px;padding:32px 28px;box-shadow:0 6px 24px rgba(0,47,167,.10)}
-h1{font-size:20px;margin:0 0 6px;color:#002FA7}p{margin:0 0 22px;font-size:13px;color:#5A6678}
+h1{font-size:20px;margin:0 0 6px;color:#002FA7}.box p{margin:0 0 22px;font-size:13px;color:#5A6678}
 label{display:block;font-size:13px;margin:12px 0 6px;color:#3A4654}
 input{width:100%;padding:12px 14px;border:1px solid #D9E0F2;border-radius:10px;font-size:16px}
 input:focus{outline:none;border-color:#002FA7}
-button{width:100%;margin-top:20px;padding:13px;border:0;border-radius:10px;background:#002FA7;color:#fff;font-size:16px;font-weight:700;cursor:pointer}
-button:disabled{opacity:.6}#err{color:#d33;font-size:13px;min-height:18px;margin-top:10px;text-align:center}
+.go{width:100%;margin-top:20px;padding:13px;border:0;border-radius:10px;background:#002FA7;color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+.go:disabled{opacity:.6}#err{color:#d33;font-size:13px;min-height:18px;margin-top:10px;text-align:center}
+#app{display:none;height:100vh;height:100dvh;flex-direction:column}
+nav{flex:0 0 52px;display:flex;align-items:center;gap:6px;padding:0 10px;background:#002FA7;color:#fff;white-space:nowrap;overflow-x:auto}
+nav .t{font-weight:800;font-size:15px;margin-right:8px;letter-spacing:-.2px}
+nav button.tab{border:0;background:transparent;color:#C9D4F0;font-size:15px;font-weight:700;padding:8px 14px;border-radius:999px;cursor:pointer;font-family:inherit}
+nav button.tab.on{background:#fff;color:#002FA7}
+nav .sp{flex:1}nav .who{font-size:12px;color:#C9D4F0}
+nav .out{border:1px solid #4D6DC1;background:transparent;color:#fff;font-size:12px;padding:5px 10px;border-radius:999px;cursor:pointer;font-family:inherit}
+#frames{flex:1;position:relative}
+#frames iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff;display:none}
+#frames iframe.on{display:block}
+@media(max-width:480px){nav .t{display:none}nav .who{display:none}nav button.tab{padding:8px 12px;font-size:14px}}
 </style></head><body>
-<form class="box" id="f" autocomplete="on">
-<h1>COSS 영업 액션플랜</h1><p>내부 자료 · 로그인 필요</p>
+<div id="login"><form class="box" id="f" autocomplete="on">
+<h1>COSS 2027 영업 자료</h1><p>내부 자료 · 로그인 필요</p>
 <label for="u">아이디</label><input id="u" name="username" autocomplete="username" required>
 <label for="p">비밀번호</label><input id="p" name="password" type="password" autocomplete="current-password" required>
-<button id="b">로그인</button><div id="err"></div>
-</form>
-<script id="d" type="application/json">{"it": 600000, "iv": "9MI8HYULpV055hEE", "keys": [{"s": "Mzn+N9MY+HWpQ/pL5fv1jA==", "i": "lMvs4iYH/6sUhVtK", "k": "rRejnwBxPNwRjf2Jnn1lOY8inmg9dftX+urwQsbHoAgGZCqIj34YD/fISnUsyICLVtBRs7Lt"}, {"s": "NHEWLNiv3v7vQ5A2U0Dnew==", "i": "hsNfXB4UZhBG2XBH", "k": "tqLXuTE5Bn5dGxZqo1g5k0hdyE8chZtp9d6brJILYUsKhm6g2o/BkUtlmI6lKSciAp3QhzVUlxJ0"}]}</script>
+<button class="go" id="b">로그인</button><div id="err"></div>
+</form></div>
+<div id="app">
+<nav><span class="t">COSS 2027</span>
+<button class="tab" data-k="f">용역 예상</button><button class="tab" data-k="a">액션플랜</button>
+<span class="sp"></span><span class="who" id="who"></span><button class="out" id="out">로그아웃</button></nav>
+<div id="frames"><iframe id="if_f" title="용역 예상"></iframe><iframe id="if_a" title="액션플랜"></iframe></div>
+</div>
+<script id="d" type="application/json">{"it": 600000, "iv": "eK/J69tJksD9vRXx", "keys": [{"s": "D9Cf/C2DNPLXYyhzbT4pVA==", "i": "7Dq9cSnKhU2gIdr2", "k": "tasP2t328vvkpIv3ChpZV+KnuB3cTAZE58UeO3CB7UZ05DR+ay8elVIdRNCjPKidpsypbkZS"}, {"s": "kzdZmYaVSPQBWDh8hmO/Ww==", "i": "llknVnWTU9IjamI5", "k": "JOSIwZXdrYvRYJ9tLM0IrnG+nFoPD05itrueKpYx9Zhf9q3Hww2VevUas9+h8oYcwekyJQkMLXFs"}]}</script>
 <script>
 const D=JSON.parse(document.getElementById('d').textContent);
 const ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-const C=crypto.subtle;
-async function openWith(K){
+const C=crypto.subtle;let B=null;
+function show(k){
+  if(k!=='f'&&k!=='a')k='f';
+  const fr=document.getElementById('if_'+k);
+  if(!fr.dataset.ok){fr.dataset.ok=1;fr.onload=()=>{try{fr.contentDocument.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="http"]');if(a){e.preventDefault();window.open(a.href,'_blank','noopener');}});}catch(x){}};fr.srcdoc=B[k];}
+  document.querySelectorAll('#frames iframe').forEach(x=>x.classList.toggle('on',x===fr));
+  document.querySelectorAll('nav .tab').forEach(x=>x.classList.toggle('on',x.dataset.k===k));
+  if(location.hash!=='#'+k)history.replaceState(null,'','#'+k);
+}
+async function openWith(K,label){
   const k=await C.importKey('raw',K,'AES-GCM',false,['decrypt']);
-  const r=await fetch('data.bin');const ct=new Uint8Array(await r.arrayBuffer());
-  const h=new TextDecoder().decode(await C.decrypt({name:'AES-GCM',iv:ub(D.iv)},k,ct));
-  document.open();document.write(h);document.close();
+  const r=await fetch('data.bin',{cache:'no-store'});const ct=new Uint8Array(await r.arrayBuffer());
+  B=JSON.parse(new TextDecoder().decode(await C.decrypt({name:'AES-GCM',iv:ub(D.iv)},k,ct)));
+  document.getElementById('login').style.display='none';
+  document.getElementById('app').style.display='flex';
+  document.getElementById('who').textContent=label||'';
+  show(location.hash.slice(1));
 }
 async function tryLogin(u,p){
   const base=await C.importKey('raw',new TextEncoder().encode(u.trim().toLowerCase()+':'+p),'PBKDF2',false,['deriveKey']);
   for(const e of D.keys){
     const dk=await C.deriveKey({name:'PBKDF2',salt:ub(e.s),iterations:D.it,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
-    try{const w=new Uint8Array(await C.decrypt({name:'AES-GCM',iv:ub(e.i)},dk,ub(e.k)));return w.slice(0,32);}catch(x){}
+    try{const w=new Uint8Array(await C.decrypt({name:'AES-GCM',iv:ub(e.i)},dk,ub(e.k)));return [w.slice(0,32),new TextDecoder().decode(w.slice(32))];}catch(x){}
   }
   return null;
 }
+document.querySelectorAll('nav .tab').forEach(b=>b.onclick=()=>show(b.dataset.k));
+window.addEventListener('hashchange',()=>B&&show(location.hash.slice(1)));
+document.getElementById('out').onclick=()=>{sessionStorage.removeItem('ak');sessionStorage.removeItem('al');location.replace(location.pathname);};
 const saved=sessionStorage.getItem('ak');
-if(saved){openWith(ub(saved)).catch(()=>sessionStorage.removeItem('ak'));}
+if(saved){openWith(ub(saved),sessionStorage.getItem('al')).catch(()=>{sessionStorage.removeItem('ak');});}
 document.getElementById('f').onsubmit=async ev=>{
   ev.preventDefault();const b=document.getElementById('b'),er=document.getElementById('err');
   b.disabled=true;b.textContent='확인 중…';er.textContent='';
-  const K=await tryLogin(document.getElementById('u').value,document.getElementById('p').value);
-  if(!K){er.textContent='아이디 또는 비밀번호가 맞지 않아요';b.disabled=false;b.textContent='로그인';return;}
-  sessionStorage.setItem('ak',btoa(String.fromCharCode(...K)));
-  try{await openWith(K);}catch(x){er.textContent='불러오기 실패, 새로고침해 주세요';b.disabled=false;b.textContent='로그인';}
+  const r=await tryLogin(document.getElementById('u').value,document.getElementById('p').value);
+  if(!r){er.textContent='아이디 또는 비밀번호가 맞지 않아요';b.disabled=false;b.textContent='로그인';return;}
+  const [K,label]=r;
+  sessionStorage.setItem('ak',btoa(String.fromCharCode(...K)));sessionStorage.setItem('al',label);
+  try{await openWith(K,label);}catch(x){er.textContent='불러오기 실패, 새로고침해 주세요';b.disabled=false;b.textContent='로그인';}
 };
 </script></body></html>
